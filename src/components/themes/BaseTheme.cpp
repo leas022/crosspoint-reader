@@ -421,7 +421,7 @@ freeink::ui::Rect BaseTheme::headerBand(const GfxRenderer& renderer, const freei
 }
 
 void BaseTheme::drawHeader(const GfxRenderer& renderer, Rect rect, const char* title, const char* subtitle,
-                           const bool backButton) const {
+                           const bool backButton, const char* clockOffLabel) const {
   // Every activity header renders through the FreeInkUI header + battery
   // indicator components, styled by the active theme's tokens (padding,
   // centering, underline). Non-interactive frame: no hit rects registered.
@@ -447,6 +447,9 @@ void BaseTheme::drawHeader(const GfxRenderer& renderer, Rect rect, const char* t
   // Battery + clock chrome and their title reserves live in the FreeInkUI
   // header component; this only fills the values from settings and metrics.
   applyHeaderStatus(renderer, props);
+  if (!SETTINGS.clockShowInHeader) {
+    props.status.clockText = clockOffLabel;
+  }
   // Callers pass a full-width header rect; headerBand fits it to the board's bezel.
   const fui::Rect band = headerBand(renderer,
                                     fui::Rect{static_cast<int16_t>(rect.x), static_cast<int16_t>(rect.y),

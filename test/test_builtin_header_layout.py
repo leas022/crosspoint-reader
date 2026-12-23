@@ -19,6 +19,12 @@ assert "status.clockCentered = false;" in base
 assert "status.stripHeight = strip;" in base
 assert "const int16_t strip = HEADER_STATUS_HEIGHT;" in base
 assert "if (SETTINGS.clockShowInHeader &&" in base
+# Home supplies the brand only for a disabled clock. An unavailable RTC
+# with the setting enabled must still leave the clock slot empty.
+home = source("src/activities/home/HomeActivity.cpp")
+assert "nullptr, false, tr(STR_CROSSPOINT)" in home.split("GUI.drawHeader(", 1)[1].split(";", 1)[0]
+assert "const char* clockOffLabel = nullptr" in metrics
+assert re.search(r"if \(!SETTINGS\.clockShowInHeader\) \{\s*props\.status\.clockText = clockOffLabel;", base)
 # The band top moves to the shared status slot; bezel clearance stays in
 # the board's headerOffsetY, so the viewable inset must not enter the shift.
 shift_helper = base.split("int headerBandTopShift(", 1)[1].split("}  // namespace", 1)[0]
@@ -88,7 +94,7 @@ header = rounded.split("void RoundedRaffTheme::drawHeader(", 1)[1].split(
     "void RoundedRaffTheme::drawRecentBookCover(", 1)[0]
 # The delegation must be unconditional: an early return or a conditional
 # before the call would allow a null Home title to suppress the status row.
-delegate = "BaseTheme::drawHeader(renderer, rect, title, subtitle, backButton);"
+delegate = "BaseTheme::drawHeader(renderer, rect, title, subtitle, backButton, clockOffLabel);"
 assert header.count(delegate) == 1
 before_delegate = re.sub(r"//[^\n]*|/\*.*?\*/", "", header.split(delegate, 1)[0], flags=re.S)
 before_delegate = before_delegate.split("{", 1)[1]
