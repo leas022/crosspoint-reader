@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.1](https://github.com/leas022/crosspoint-reader/compare/2.2.0...2.2.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* update release url ([7bdb9a3](https://github.com/leas022/crosspoint-reader/commit/7bdb9a3cc1268866aef6f649d55f292a3e437004))
+
 ## [2.2.0](https://github.com/leas022/crosspoint-reader/compare/2.1.0...2.2.0) (2026-12-23)
 
 
