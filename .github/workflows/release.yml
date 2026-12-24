@@ -17,36 +17,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - release_env: gh_release
-            rc_env: gh_release_rc
-            device: x3-x4
-          - release_env: sticky-gh_release
-            rc_env: sticky-gh_release_rc
-            device: sticky
-          - release_env: x4pro-gh_release
-            rc_env: x4pro-gh_release_rc
-            device: x4pro
           - release_env: x4c-gh_release
             rc_env: x4c-gh_release_rc
             device: x4c
-          - release_env: papermono-gh_release
-            rc_env: papermono-gh_release_rc
-            device: papermono
-          - release_env: metalio_eink4-gh_release
-            rc_env: metalio_eink4-gh_release_rc
-            device: metalio_eink4
-          - release_env: eego_a4-gh_release
-            rc_env: eego_a4-gh_release_rc
-            device: eego_a4
-          - release_env: picco-gh_release
-            rc_env: picco-gh_release_rc
-            device: picco
-          - release_env: onepage-gh_release
-            rc_env: onepage-gh_release_rc
-            device: onepage
-          - release_env: ws397-gh_release
-            rc_env: ws397-gh_release_rc
-            device: ws397
     steps:
       - uses: actions/checkout@v6
         with:
