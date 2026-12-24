@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/leas022/crosspoint-reader/compare/2.2.1...2.3.0) (2026-12-23)
+
+
+### Features
+
+* add text when the clock is hidden ([ba28793](https://github.com/leas022/crosspoint-reader/commit/ba287939d334aa7831ac1c4bc7ee5fd5816c0978))
+
 ## [2.2.1](https://github.com/leas022/crosspoint-reader/compare/2.2.0...2.2.1) (2026-12-23)
 
 
